@@ -7,11 +7,11 @@ plugins {
     id("io.papermc.paperweight.patcher") version "1.5.5"
 }
 
-val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
+val Silian_paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
 
 repositories {
     mavenCentral()
-    maven(paperMavenPublicUrl) {
+    maven(Silian_paperMavenPublicUrl) {
         content { onlyForConfigurations(configurations.paperclip.name) }
     }
 }
@@ -47,15 +47,15 @@ subprojects {
 
     repositories {
         mavenCentral()
-        maven(paperMavenPublicUrl)
+        maven(Silian_paperMavenPublicUrl)
     }
 }
 
 paperweight {
     serverProject.set(project(":folia-server"))
 
-    remapRepo.set(paperMavenPublicUrl)
-    decompileRepo.set(paperMavenPublicUrl)
+    remapRepo.set(Silian_paperMavenPublicUrl)
+    decompileRepo.set(Silian_paperMavenPublicUrl)
 
     usePaperUpstream(providers.gradleProperty("paperRef")) {
         withPaperPatcher {
@@ -73,7 +73,7 @@ tasks.generateDevelopmentBundle {
     mojangApiCoordinates.set("io.papermc.paper:paper-mojangapi")
     libraryRepositories.addAll(
         "https://repo.maven.apache.org/maven2/",
-        paperMavenPublicUrl,
+        Silian_paperMavenPublicUrl,
     )
 }
 

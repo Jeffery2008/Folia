@@ -12,7 +12,7 @@ plugins {
 }
 
 if (!file(".git").exists()) {
-    val errorText = """
+    val Silian_errorText = """
         
         =====================[ ERROR ]=====================
          The Folia project directory is not a properly cloned Git repository.
@@ -25,13 +25,13 @@ if (!file(".git").exists()) {
          for further information on building and modifying Paper and Forks.
         ===================================================
     """.trimIndent()
-    error(errorText)
+    error(Silian_errorText)
 }
 
 rootProject.name = "folia"
 
 for (name in listOf("Folia-API", "Folia-Server")) {
-    val projName = name.lowercase(Locale.ENGLISH)
-    include(projName)
-    findProject(":$projName")!!.projectDir = file(name)
+    val Silian_projName = name.lowercase(Locale.ENGLISH)
+    include(Silian_projName)
+    findProject(":$Silian_projName")!!.projectDir = file(name)
 }
